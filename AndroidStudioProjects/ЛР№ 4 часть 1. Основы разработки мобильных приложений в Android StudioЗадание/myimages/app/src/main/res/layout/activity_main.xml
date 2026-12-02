@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="15dp"
+    android:background="@drawable/background">
+
+    <!-- 2. Векторная картинка (смайлик) -->
+    <ImageView
+        android:layout_width="118dp"
+        android:layout_height="69dp"
+        android:layout_marginBottom="20dp"
+        android:src="@drawable/baseline_mood_24" />
+
+    <!-- 3. ImageView для отображения обычной картинки -->
+    <ImageView
+        android:id="@+id/imageViewPhoto"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:src="@drawable/photo"
+        android:scaleType="centerCrop"
+        android:layout_marginBottom="30dp"/>
+
+    <!-- 5. ImageButton — кнопка с картинкой -->
+    <ImageButton
+        android:id="@+id/imageButton"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Кнопка с картинкой"
+        android:scaleType="centerCrop"
+        android:src="@drawable/photo" />
+
+</LinearLayout>

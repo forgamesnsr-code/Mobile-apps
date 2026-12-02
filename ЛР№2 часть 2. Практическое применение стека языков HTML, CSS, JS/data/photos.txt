@@ -1,0 +1,5 @@
+img/photo1.svg|Рассвет над озером
+img/photo2.svg|Хибины, перевал
+img/photo3.svg|Карельский лес
+img/photo4.svg|Белая ночь на Неве
+img/photo5.svg|Туман над Ладогой
