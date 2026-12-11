@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#F2F6FC" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+        <TextView android:id="@+id/helpTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="О гармонических сигналах"
+            android:textColor="#142B49" android:textSize="26sp" android:textStyle="bold"
+            android:layout_marginBottom="5dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Основные понятия простым языком" android:textColor="#64809F"
+            android:textSize="14sp" android:layout_marginBottom="16dp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg"
+            android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Что такое гармонический сигнал?" android:textColor="#173B65"
+                android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+            <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationSignals"
+                android:layout_width="match_parent" android:layout_height="158dp" android:layout_marginBottom="10dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Это плавное периодическое колебание, которое описывается функцией синуса или косинуса. Такая модель встречается в электротехнике, радиосвязи, акустике и обработке сигналов. По горизонтали откладывается время, по вертикали — мгновенное значение сигнала."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg"
+            android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Амплитуда A" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationAmplitude"
+                android:layout_width="match_parent" android:layout_height="145dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Амплитуда — максимальное отклонение от нулевого уровня. Чем больше A, тем выше вершины и глубже впадины. Обычно измеряется в вольтах (В)."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg"
+            android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Период T и частота f" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationPeriod"
+                android:layout_width="match_parent" android:layout_height="145dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Период T — время одного полного колебания, измеряется в секундах. Частота f показывает, сколько колебаний происходит за секунду. Они связаны формулой f = 1/T. Чем меньше период, тем выше частота."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg"
+            android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Начальная фаза φ" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationPhase"
+                android:layout_width="match_parent" android:layout_height="145dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Фаза задаёт начальное положение колебания. При изменении φ волна сдвигается по горизонтали, но её амплитуда и период остаются прежними. В MySignal фаза вводится в градусах."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/backButton" android:layout_width="match_parent"
+            android:layout_height="52dp" android:layout_marginTop="4dp" android:layout_marginBottom="12dp"
+            android:background="@drawable/button_primary_bg" android:gravity="center"
+            android:text="Вернуться к приложению" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textStyle="bold" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+</ScrollView>

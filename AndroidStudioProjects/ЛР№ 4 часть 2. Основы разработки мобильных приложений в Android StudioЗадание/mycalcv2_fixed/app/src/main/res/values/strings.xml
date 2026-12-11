@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ГеоМастер</string>
+    <!-- ... другие строки ... -->
+    <string name="welcome">Добро пожаловать!\nСмирнов Никита Русланович, ИСТ-33</string>
+</resources>

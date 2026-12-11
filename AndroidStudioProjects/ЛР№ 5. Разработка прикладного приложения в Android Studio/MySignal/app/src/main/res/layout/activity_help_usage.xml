@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#F2F6FC" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+        <TextView android:id="@+id/helpTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Инструкция"
+            android:textColor="#142B49" android:textSize="26sp" android:textStyle="bold" android:layout_marginBottom="5dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Всего несколько шагов до построения графика" android:textColor="#64809F"
+            android:textSize="14sp" android:layout_marginBottom="16dp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Шаг 1. Введите параметры" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationInput"
+                android:layout_width="match_parent" android:layout_height="145dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Укажите амплитуду A в вольтах, период T в секундах и начальную фазу φ в градусах. Период должен быть больше нуля. Для дробных чисел можно использовать точку или запятую."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Шаг 2. Выполните расчёт" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationCalculate"
+                android:layout_width="match_parent" android:layout_height="145dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Нажмите кнопку «Рассчитать». Приложение вычислит частоту, угловую частоту, действующее значение и размах сигнала, а также покажет уравнение."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Шаг 3. Изучите график" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationGraph"
+                android:layout_width="match_parent" android:layout_height="145dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="График строится по всем трём параметрам: амплитуда меняет высоту волны, период — число колебаний в выбранном интервале времени, фаза — начальное положение волны. При каждом новом расчёте график обновляется."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Сброс параметров" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Кнопка «Очистить / сбросить» возвращает исходный пример: A = 5 В, T = 0,02 с, φ = 30°. После этого можно выполнить новый расчёт."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp" android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/backButton" android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginTop="4dp" android:layout_marginBottom="12dp" android:background="@drawable/button_primary_bg"
+            android:gravity="center" android:text="Вернуться к приложению" android:textColor="#FFFFFF"
+            android:textSize="16sp" android:textStyle="bold" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+</ScrollView>

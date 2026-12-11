@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#F2F6FC" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+        <TextView android:id="@+id/helpTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Формулы и примеры"
+            android:textColor="#142B49" android:textSize="26sp" android:textStyle="bold" android:layout_marginBottom="5dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Как рассчитываются параметры сигнала" android:textColor="#64809F"
+            android:textSize="14sp" android:layout_marginBottom="16dp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Основное уравнение" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationFormula"
+                android:layout_width="match_parent" android:layout_height="155dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="u(t) = A · sin(ωt + φ)\n\nA — амплитуда; ω — угловая частота; t — время; φ — начальная фаза. Уравнение позволяет найти мгновенное значение сигнала в любой момент времени."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Период, частота и угловая частота" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationFrequency"
+                android:layout_width="match_parent" android:layout_height="145dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="f = 1/T\nω = 2πf = 2π/T\n\nT измеряется в секундах, f — в герцах (Гц), ω — в радианах в секунду (рад/с)."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Дополнительные значения" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Uд = A / √2\nUп-п = 2A\n\nUд — действующее значение синусоидального сигнала; Uп-п — размах от минимального до максимального значения."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp" android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Пример расчёта" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
+            <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationExample"
+                android:layout_width="match_parent" android:layout_height="145dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Дано: A = 5 В, T = 0,02 с, φ = 30°.\n\nf = 1 / 0,02 = 50 Гц\nω = 2π · 50 ≈ 314,16 рад/с\nUд = 5 / √2 ≈ 3,54 В\nUп-п = 2 · 5 = 10 В\n\nУравнение: u(t) = 5 · sin(314,16t + 30°)."
+                android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/backButton" android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginTop="4dp" android:layout_marginBottom="12dp" android:background="@drawable/button_primary_bg"
+            android:gravity="center" android:text="Вернуться к приложению" android:textColor="#FFFFFF"
+            android:textSize="16sp" android:textStyle="bold" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+</ScrollView>
