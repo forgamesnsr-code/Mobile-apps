@@ -1,4 +1,3 @@
-
 package com.example.mycalcv2;
 
 import android.os.Bundle;
@@ -358,14 +357,22 @@ public class dialog_calculator extends AppCompatActivity {
 
         if (!ok) return;
 
-        String[] check = checkShape(shapeKey, v);
+        Map<String, String> errors = checkShape(shapeKey, v);
 
-        if (check != null) {
-            EditText field = editTexts.get(check[0]);
+        if (!errors.isEmpty()) {
+            boolean focusSet = false;
 
-            if (field != null) {
-                field.setError(check[1]);
-                field.requestFocus();
+            for (Map.Entry<String, String> error : errors.entrySet()) {
+                EditText field = editTexts.get(error.getKey());
+
+                if (field != null) {
+                    field.setError(error.getValue());
+
+                    if (!focusSet) {
+                        field.requestFocus();
+                        focusSet = true;
+                    }
+                }
             }
 
             return;
@@ -427,17 +434,16 @@ public class dialog_calculator extends AppCompatActivity {
         }
     }
 
-    private String[] checkShape(String key, Map<String, Double> v) {
+    private Map<String, String> checkShape(String key, Map<String, Double> v) {
+        Map<String, String> errors = new HashMap<>();
 
         if (key.equals("parallelogram")) {
             double b = v.get("b");
             double h = v.get("h");
 
             if (h > b) {
-                return new String[]{
-                        "h",
-                        "Высота к основанию a не может превышать боковую сторону b"
-                };
+                errors.put("h",
+                        "Высота к основанию a не может превышать боковую сторону b");
             }
 
         } else if (key.equals("triangle")) {
@@ -446,15 +452,15 @@ public class dialog_calculator extends AppCompatActivity {
             double c = v.get("c");
 
             if (a >= b + c) {
-                return new String[]{"a", "Сторона a должна быть меньше суммы b + c"};
+                errors.put("a", "Сторона a должна быть меньше суммы b + c");
             }
 
             if (b >= a + c) {
-                return new String[]{"b", "Сторона b должна быть меньше суммы a + c"};
+                errors.put("b", "Сторона b должна быть меньше суммы a + c");
             }
 
             if (c >= a + b) {
-                return new String[]{"c", "Сторона c должна быть меньше суммы a + b"};
+                errors.put("c", "Сторона c должна быть меньше суммы a + b");
             }
 
         } else if (key.equals("trapezoid")) {
@@ -464,37 +470,39 @@ public class dialog_calculator extends AppCompatActivity {
             double d = v.get("d");
 
             double diff = Math.abs(a - b);
+            double eps = 1e-9 * Math.max(1.0, Math.max(a, Math.max(b, Math.max(c, d))));
 
-            if (diff == 0) {
-                return new String[]{
-                        "b",
-                        "Основания трапеции должны быть разными"
-                };
+            // 1) Основания должны отличаться.
+            // Если они равны — трапеция невозможна, дальше проверять нет смысла.
+            if (diff <= eps) {
+                errors.put("a", "Основания трапеции должны отличаться друг от друга");
+                errors.put("b", "Основания трапеции должны отличаться друг от друга");
+                return errors;
             }
 
-            if (diff >= c + d) {
-                return new String[]{
-                        "c",
-                        "Сумма боковых сторон должна быть больше разности оснований"
-                };
-            }
-
-            if (diff <= Math.abs(c - d)) {
-                if (c > d) {
-                    return new String[]{
-                            "c",
-                            "Боковая сторона c слишком большая"
-                    };
+            // 2) Разность оснований должна быть меньше суммы боковых сторон
+            if (diff >= c + d - eps) {
+                if (a > b) {
+                    errors.put("a", "Основание a слишком велико: |a−b| должно быть меньше c+d");
                 } else {
-                    return new String[]{
-                            "d",
-                            "Боковая сторона d слишком большая"
-                    };
+                    errors.put("b", "Основание b слишком велико: |a−b| должно быть меньше c+d");
+                }
+            }
+
+            // 3) Разность оснований должна быть больше разности боковых сторон
+            if (diff <= Math.abs(c - d) + eps) {
+                if (c > d) {
+                    errors.put("c", "Боковая сторона c слишком велика: c−d должно быть меньше |a−b|");
+                } else if (d > c) {
+                    errors.put("d", "Боковая сторона d слишком велика: d−c должно быть меньше |a−b|");
+                } else {
+                    errors.put("c", "Боковые стороны c и d не соответствуют разности оснований");
+                    errors.put("d", "Боковые стороны c и d не соответствуют разности оснований");
                 }
             }
         }
 
-        return null;
+        return errors;
     }
 
     private List<String[]> calcShape(String key, Map<String, Double> v) {

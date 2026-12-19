@@ -2,7 +2,9 @@ package com.example.mysignal;
 
 import android.os.Bundle;
 import android.content.Intent;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -15,10 +17,15 @@ import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
     private EditText amplitudeInput, periodInput, phaseInput;
+    private Spinner signalTypeSpinner;
     private TextView frequencyResult, omegaResult, rmsResult, peakResult, phaseResult, equationResult;
     private SignalGraphView graph;
     private final DecimalFormat df = new DecimalFormat("0.####",
             DecimalFormatSymbols.getInstance(Locale.US));
+
+    private static final String[] SIGNAL_TYPES = {
+            "Синусоидальный", "Пилообразный", "Треугольный", "Прямоугольный"
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,6 +35,7 @@ public class MainActivity extends AppCompatActivity {
         amplitudeInput = findViewById(R.id.amplitudeInput);
         periodInput = findViewById(R.id.periodInput);
         phaseInput = findViewById(R.id.phaseInput);
+        signalTypeSpinner = findViewById(R.id.signalTypeSpinner);
         frequencyResult = findViewById(R.id.frequencyResult);
         omegaResult = findViewById(R.id.omegaResult);
         rmsResult = findViewById(R.id.rmsResult);
@@ -35,6 +43,11 @@ public class MainActivity extends AppCompatActivity {
         phaseResult = findViewById(R.id.phaseResult);
         equationResult = findViewById(R.id.equationResult);
         graph = findViewById(R.id.signalGraph);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, SIGNAL_TYPES);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        signalTypeSpinner.setAdapter(adapter);
 
         findViewById(R.id.calculateButton).setOnClickListener(v -> calculate());
         findViewById(R.id.clearButton).setOnClickListener(v -> clearFields());
@@ -71,9 +84,29 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
+            int type = signalTypeSpinner.getSelectedItemPosition();
             double frequency = 1.0 / period;
             double omega = 2.0 * Math.PI * frequency;
-            double rms = amplitude / Math.sqrt(2.0);
+            double rms;
+            String equation;
+            switch (type) {
+                case SignalGraphView.SAWTOOTH:
+                    rms = amplitude / Math.sqrt(3.0);
+                    equation = "Пилообразный: u(t) = A · saw(ωt + φ)";
+                    break;
+                case SignalGraphView.TRIANGLE:
+                    rms = amplitude / Math.sqrt(3.0);
+                    equation = "Треугольный: u(t) = A · tri(ωt + φ)";
+                    break;
+                case SignalGraphView.RECTANGULAR:
+                    rms = amplitude;
+                    equation = "Прямоугольный: u(t) = ±A";
+                    break;
+                default:
+                    rms = amplitude / Math.sqrt(2.0);
+                    equation = "Синусоидальный: u(t) = A · sin(ωt + φ)";
+                    break;
+            }
             double peakToPeak = 2.0 * amplitude;
             double normalizedPhase = ((phase % 360.0) + 360.0) % 360.0;
 
@@ -82,9 +115,9 @@ public class MainActivity extends AppCompatActivity {
             rmsResult.setText(df.format(rms) + " В");
             peakResult.setText(df.format(peakToPeak) + " В");
             phaseResult.setText(df.format(normalizedPhase) + "°");
-            equationResult.setText("u(t) = " + df.format(amplitude) + " · sin(" +
-                    df.format(omega) + "t + " + df.format(normalizedPhase) + "°)");
-            graph.setSignal(amplitude, period, normalizedPhase);
+            equationResult.setText(equation + "\nω = " + df.format(omega) +
+                    " рад/с, φ = " + df.format(normalizedPhase) + "°");
+            graph.setSignal(amplitude, period, normalizedPhase, type);
         } catch (NumberFormatException e) {
             Toast.makeText(this, e.getMessage() == null
                     ? "Введите корректные числа" : e.getMessage(), Toast.LENGTH_SHORT).show();
@@ -92,6 +125,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void clearFields() {
+        signalTypeSpinner.setSelection(SignalGraphView.SINE);
         amplitudeInput.setText("5");
         periodInput.setText("0.02");
         phaseInput.setText("30");
@@ -110,9 +144,8 @@ public class MainActivity extends AppCompatActivity {
                 .setMessage("Автор: Смирнов Никита Русланович\n"
                         + "Группа: ИСТ-33\n"
                         + "Учебное заведение: ПГТУ.\n\n"
-                        + "MySignal — учебное приложение для расчёта и визуализации параметров гармонического сигнала.")
+                        + "MySignal — учебное приложение для расчёта и визуализации параметров периодических сигналов.")
                 .setPositiveButton("Закрыть", null)
                 .show();
     }
-
 }

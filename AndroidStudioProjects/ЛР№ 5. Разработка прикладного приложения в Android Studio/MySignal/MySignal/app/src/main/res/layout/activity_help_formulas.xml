@@ -38,7 +38,12 @@
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:text="Дополнительные значения" android:textColor="#173B65" android:textSize="18sp" android:textStyle="bold"/>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="Uд = A / √2\nUп-п = 2A\n\nUд — действующее значение синусоидального сигнала; Uп-п — размах от минимального до максимального значения."
+                android:text="Синусоидальный: Uд = A / √2
+Пилообразный: Uд = A / √3
+Треугольный: Uд = A / √3
+Прямоугольный (±A): Uд = A
+
+Uп-п = 2A — размах от минимального до максимального значения. Формулы действующего значения приведены для симметричных сигналов без постоянной составляющей."
                 android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp" android:layout_marginTop="8dp"/>
         </LinearLayout>
 

@@ -5,7 +5,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="18dp">
         <TextView android:id="@+id/helpTitle" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="О гармонических сигналах"
+            android:layout_height="wrap_content" android:text="О видах сигналов"
             android:textColor="#142B49" android:textSize="26sp" android:textStyle="bold"
             android:layout_marginBottom="5dp"/>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -16,12 +16,12 @@
             android:orientation="vertical" android:padding="16dp" android:background="@drawable/card_bg"
             android:layout_marginBottom="12dp">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="Что такое гармонический сигнал?" android:textColor="#173B65"
+                android:text="Какие сигналы есть в приложении?" android:textColor="#173B65"
                 android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
             <com.example.mysignal.SignalIllustrationView android:id="@+id/illustrationSignals"
                 android:layout_width="match_parent" android:layout_height="158dp" android:layout_marginBottom="10dp"/>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="Это плавное периодическое колебание, которое описывается функцией синуса или косинуса. Такая модель встречается в электротехнике, радиосвязи, акустике и обработке сигналов. По горизонтали откладывается время, по вертикали — мгновенное значение сигнала."
+                android:text="В приложении можно выбрать четыре периодических сигнала. Синусоидальный меняется плавно; пилообразный линейно возрастает и затем резко возвращается к начальному уровню; треугольный состоит из линейных подъёмов и спадов; прямоугольный переключается между двумя уровнями. По горизонтали откладывается время, по вертикали — мгновенное значение сигнала."
                 android:textColor="#334B68" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
         </LinearLayout>
 

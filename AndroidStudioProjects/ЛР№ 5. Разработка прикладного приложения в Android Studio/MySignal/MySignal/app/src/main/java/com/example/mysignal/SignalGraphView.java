@@ -8,6 +8,11 @@ import android.util.AttributeSet;
 import android.view.View;
 
 public class SignalGraphView extends View {
+    public static final int SINE = 0;
+    public static final int SAWTOOTH = 1;
+    public static final int TRIANGLE = 2;
+    public static final int RECTANGULAR = 3;
+
     private final Paint gridPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint axisPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint wavePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -15,7 +20,8 @@ public class SignalGraphView extends View {
     private double amplitude = 5.0;
     private double period = 0.02;
     private double phase = Math.toRadians(30.0);
-    private static final double DISPLAY_TIME = 0.1; // фиксированное окно: 0...0,1 с
+    private int signalType = SINE;
+    private static final double DISPLAY_TIME = 0.1;
 
     public SignalGraphView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -32,11 +38,29 @@ public class SignalGraphView extends View {
         textPaint.setTextSize(25f);
     }
 
-    public void setSignal(double amp, double periodSeconds, double phaseDegrees) {
+    public void setSignal(double amp, double periodSeconds, double phaseDegrees, int type) {
         amplitude = Math.abs(amp);
         period = periodSeconds > 0 ? periodSeconds : 0.02;
         phase = Math.toRadians(phaseDegrees);
+        signalType = type;
         invalidate();
+    }
+
+    private double valueAt(double time) {
+        double cycles = time / period + phase / (2.0 * Math.PI);
+        if (signalType == SINE) return Math.sin(2.0 * Math.PI * cycles);
+
+        double fraction = cycles - Math.floor(cycles);
+        switch (signalType) {
+            case SAWTOOTH:
+                return 2.0 * fraction - 1.0;
+            case TRIANGLE:
+                return 1.0 - 4.0 * Math.abs(fraction - 0.5);
+            case RECTANGULAR:
+                return fraction < 0.5 ? 1.0 : -1.0;
+            default:
+                return Math.sin(2.0 * Math.PI * cycles);
+        }
     }
 
     @Override
@@ -63,11 +87,11 @@ public class SignalGraphView extends View {
         canvas.drawText("t, c", right - 45, bottom + 30, textPaint);
 
         Path path = new Path();
-        int samples = 600;
+        int samples = 800;
         for (int i = 0; i <= samples; i++) {
             double time = DISPLAY_TIME * i / (double) samples;
             float x = left + (right-left) * i / (float) samples;
-            double value = amplitude * Math.sin((2.0 * Math.PI / period) * time + phase);
+            double value = amplitude * valueAt(time);
             float y = (float)(mid - (value / scaleAmplitude) * halfHeight);
             if (i == 0) path.moveTo(x, y); else path.lineTo(x, y);
         }
